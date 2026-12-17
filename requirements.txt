@@ -1,0 +1,3 @@
+pycryptodome
+python-dotenv
+send2trash
