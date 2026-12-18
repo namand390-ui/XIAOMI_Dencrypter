@@ -2,3 +2,4 @@
 .vscode
 __pycache__
 modules/__pycache__
+/node_modules
