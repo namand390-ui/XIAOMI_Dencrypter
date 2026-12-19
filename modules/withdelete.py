@@ -11,7 +11,7 @@ def with_delete(filepath, file_extension):
 
         elif file_extension == "lsav":
             decrypted_data = decrypt_file_header(filepath)
-            restored_file_path = output_path(filepath, file_extension)
+            restored_file_path = output_path(filepath, file_extension, decrypted_data)
 
             if restored_file_path.exists():
                 return f"File already exists: {restored_file_path}"
@@ -21,11 +21,13 @@ def with_delete(filepath, file_extension):
                     send2trash.send2trash(str(pathlib.Path(filepath).resolve()))
                     return f"Done! File saved as {restored_file_path}\nOriginal encrypted file moved to Recycle Bin."
                 except Exception as error:
-                    return (f"File restored successfully: {restored_file_path}\n"f"Could not move original file to Recycle Bin: {error}")
+                    return (
+                        f"File restored successfully: {restored_file_path}\n"
+                        f"Could not move original file to Recycle Bin: {error}")
 
         elif file_extension == "lsa":
             decrypted_data = decrypt_file_full(filepath)
-            restored_file_path = output_path(filepath, file_extension)
+            restored_file_path = output_path(filepath, file_extension, decrypted_data)
 
             if restored_file_path.exists():
                 return f"File already exists: {restored_file_path}"
@@ -35,7 +37,9 @@ def with_delete(filepath, file_extension):
                     send2trash.send2trash(str(pathlib.Path(filepath).resolve()))
                     return f"Done! File saved as {restored_file_path}\nOriginal encrypted file moved to Recycle Bin."
                 except Exception as error:
-                    return (f"File restored successfully: {restored_file_path}\n"f"Could not move original file to Recycle Bin: {error}")
+                    return (
+                        f"File restored successfully: {restored_file_path}\n"
+                        f"Could not move original file to Recycle Bin: {error}")
         else:
             return "Unsupported file format!"
 
