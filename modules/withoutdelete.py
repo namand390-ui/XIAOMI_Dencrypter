@@ -10,7 +10,7 @@ def without_delete(filepath, file_extension):
 
         elif file_extension == "lsav":
             decrypted_data = decrypt_file_header(filepath)
-            restored_file_path = output_path(filepath, file_extension, decrypted_data)
+            restored_file_path = output_path(filepath, decrypted_data)
             if restored_file_path.exists():
                 return f"File already exists: {restored_file_path}"
             else:
@@ -19,7 +19,7 @@ def without_delete(filepath, file_extension):
 
         elif file_extension == "lsa":
             decrypted_data = decrypt_file_full(filepath)
-            restored_file_path = output_path(filepath, file_extension, decrypted_data)
+            restored_file_path = output_path(filepath, decrypted_data)
             if restored_file_path.exists():
                 return f"File already exists: {restored_file_path}"
             else:
