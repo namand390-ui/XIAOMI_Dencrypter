@@ -1,7 +1,7 @@
 import os
 import pathlib
 
-def output_path(filepath, fileExtension, decrypted_data=None):
+def output_path(filepath, decrypted_data=None):
     original_filename = ".".join(pathlib.Path(filepath).stem.split(".")[:-1])
     homefile = pathlib.Path.home()
     finalpath = homefile / "Downloads" / "restored_files"
